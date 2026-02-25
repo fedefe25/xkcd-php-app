@@ -1,0 +1,10 @@
+# Database
+data/app.sqlite
+
+# Logs
+logs/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
