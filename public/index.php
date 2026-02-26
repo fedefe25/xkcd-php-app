@@ -9,7 +9,8 @@ $requestId = bin2hex(random_bytes(6));
 log_event('INFO', 'request.start', ['request_id' => $requestId, 'path' => '/', 'query' => $_GET]);
 
 try {
-    $latest = latest_comic_num();
+    $latestComic = latest_comic();
+    $latest = (int)$latestComic['num'];
 
     $id = isset($_GET['id']) ? (int)$_GET['id'] : null;
     $action = $_GET['action'] ?? null;
@@ -24,8 +25,10 @@ try {
         exit;
     }
 
-    $comic = resolve_comic($id, $action, $latest);
+    $comic = resolve_comic($id, $action, $latestComic);
     $isFavorite = fav_is((int)$comic['num']);
+
+    http_response_code(200);
 
 } catch (Throwable $e) {
     log_event('ERROR', 'request.error', ['request_id' => $requestId, 'error' => $e->getMessage()]);
@@ -41,7 +44,7 @@ log_event('INFO', 'request.end', ['request_id' => $requestId]);
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>XKCD Php App</title>
+    <title>XKCD PHP App</title>
     <style>
         body { font-family: system-ui, Arial; margin: 24px; max-width: 960px; }
         .bar { display:flex; gap:10px; flex-wrap: wrap; margin: 12px 0; }
@@ -63,7 +66,7 @@ log_event('INFO', 'request.end', ['request_id' => $requestId]);
         <p><?= htmlspecialchars($error) ?></p>
         <div class="bar">
             <a class="btn" href="/">Back</a>
-            <a class="btn" href="/api.php">View /api/favorites</a>
+            <a class="btn" href="/api.php">Get Favorites</a>
         </div>
     </div>
 <?php else: ?>

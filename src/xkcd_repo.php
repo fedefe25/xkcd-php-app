@@ -5,7 +5,7 @@ require_once __DIR__ . '/logger.php';
 
 function xkcd_fetch(?int $num = null): array {
     $url = $num ? "https://xkcd.com/$num/info.0.json" : "https://xkcd.com/info.0.json";
-    log_event('INFO', 'xkcd.fetch', ['url' => $url]);
+    //log_event('DEBUG', 'xkcd.fetch', ['url' => $url]);
 
     $ctx = stream_context_create([
         'http' => [

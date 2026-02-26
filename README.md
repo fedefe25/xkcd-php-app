@@ -3,8 +3,6 @@
 Autor: Federico Ferreira  
 GitHub: https://github.com/fedefe25
 
-Aplicación web desarrollada en PHP que permite visualizar cómics de XKCD y gestionar una lista de favoritos.
-
 ## Descripción
 
 La aplicación consume la API pública de XKCD y ofrece navegación entre cómics, selección por número y gestión de favoritos persistentes.
@@ -15,17 +13,18 @@ Se implementaron buenas prácticas de manejo de errores, logging y acceso a dato
 
 ## Funcionalidades
 
-* Mostrar el último cómic disponible.
-* Navegar entre cómics:
-
-    * Previous
-    * Next
-    * Random
-* Buscar cómic por número.
-* Marcar y desmarcar cómics como favoritos.
-* Endpoint API que devuelve los favoritos en formato JSON.
-* Logging estructurado por request.
-* Identificación única de cada request (`request_id`).
+- Mostrar el último cómic disponible.
+- Navegar entre cómics:
+  - Previous
+  - Next
+  - Random
+- Buscar cómic por número.
+- Marcar y desmarcar cómics como favoritos.
+- Manejo de límites de navegación:
+  - Si se intenta ir antes del primer cómic o después del último, se muestra un error.
+- Endpoint API que devuelve los favoritos en formato JSON.
+- Logging estructurado por request.
+- Identificación única de cada request (`request_id`).
 
 ---
 

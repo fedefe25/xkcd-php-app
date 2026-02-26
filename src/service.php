@@ -3,23 +3,39 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/xkcd_repo.php';
 
-function latest_comic_num(): int {
+function latest_comic(): array {
     $latest = xkcd_fetch(null);
     $n = (int)($latest['num'] ?? 0);
-    if ($n <= 0) throw new Exception('XKCD did not return a valid comic number.');
-    return $n;
+    if ($n <= 0) {
+        throw new Exception("XKCD did not return a valid comic number.");
+    }
+    return $latest;
 }
 
-function resolve_comic(?int $id, ?string $action, int $latest): array {
-    $current = $id ?? $latest;
+function resolve_comic(?int $id, ?string $action, array $latest): array {
+    $latestNum = (int)$latest['num'];
+    $current = $id ?? $latestNum;
 
-    if ($current < 1) throw new Exception('id cannot be less than 1.');
-    if ($current > $latest) throw new Exception("id cannot be greater than $latest (latest).");
+    if ($current < 1) throw new Exception("id cannot be < 1");
+    if ($current > $latestNum) throw new Exception("id cannot be > $latestNum");
 
     $action = $action ? strtolower($action) : null;
-    if ($action === 'prev') $current = max(1, $current - 1);
-    if ($action === 'next') $current = min($latest, $current + 1);
-    if ($action === 'random') $current = random_int(1, $latest);
 
-    return ($current === $latest) ? xkcd_fetch(null) : xkcd_fetch($current);
+    if ($action === 'prev') {
+        if ($current === 1) throw new Exception('Comic not found (#0)');
+        $current--;
+    }
+
+    if ($action === 'next') {
+        if ($current === $latestNum) throw new Exception('Comic not found (#' . ($latestNum + 1) . ')');
+        $current++;
+    }
+
+    if ($action === 'random') {
+        $current = random_int(1, $latestNum);
+    }
+
+    return ($current === $latestNum)
+        ? $latest
+        : xkcd_fetch($current);
 }
